@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>hoverboard_driver</name>
+  <version>1.0.0</version>
+  <description>ROS 2 driver for a hoverboard-mainboard differential-drive base
+    (EmanuelFeru FOC firmware). Publishes /odom and odom->base_footprint TF.</description>
+  <maintainer email="robo@robo-desktop">Robo</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>python3-serial</depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

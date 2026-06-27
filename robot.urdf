@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<!--
+  robot.urdf - Autonomous service robot description
+
+  TF tree produced:
+    base_footprint (massless root)
+      -> base_link  (15 kg, 0.35 m radius cylinder)
+           -> left_wheel  (continuous joint, y = +0.2655)
+           -> right_wheel (continuous joint, y = -0.2655)
+           -> laser       (fixed joint, x=0.305 forward, z=0.42 height)
+
+  Notes:
+    - base_footprint is a massless virtual root link. KDL does not allow
+      inertia on the root link, so all mass lives on base_link.
+    - Wheel radius 0.127 m (254 mm diameter). Track width 0.531 m.
+    - LiDAR mounted 30.5 cm forward of chassis centre, 42 cm above ground.
+-->
+<robot name="service_robot">
+
+  <!-- ===== ROOT: massless base_footprint ===== -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===== MAIN BODY ===== -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.35" length="0.15"/>
+      </geometry>
+      <material name="aluminium">
+        <color rgba="0.7 0.7 0.72 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.35" length="0.15"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="15.0"/>
+      <inertia ixx="0.5" ixy="0" ixz="0" iyy="0.5" iyz="0" izz="0.9"/>
+    </inertial>
+  </link>
+
+  <!-- ===== LEFT WHEEL ===== -->
+  <link name="left_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.127" length="0.05"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0.2655 0.127" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ===== RIGHT WHEEL ===== -->
+  <link name="right_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.127" length="0.05"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 -0.2655 0.127" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ===== LIDAR ===== -->
+  <link name="laser">
+    <visual>
+      <geometry>
+        <cylinder radius="0.0375" length="0.04"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0.305 0 0.42" rpy="0 0 0"/>
+  </joint>
+
+</robot>

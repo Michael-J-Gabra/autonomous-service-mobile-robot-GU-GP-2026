@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CycloneDDS unicast config for the Pi (192.168.1.182).
+     Bypasses multicast so the Pi and laptop discover each other reliably
+     over a home/lab network. Place at /home/Robo/cyclonedds.xml and export:
+       export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+       export CYCLONEDDS_URI=file:///home/Robo/cyclonedds.xml  -->
+<CycloneDDS>
+  <Domain>
+    <General>
+      <NetworkInterfaceAddress>192.168.1.182</NetworkInterfaceAddress>
+      <AllowMulticast>false</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <Peers>
+        <Peer Address="192.168.1.182"/>
+        <Peer Address="192.168.1.183"/>
+      </Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>

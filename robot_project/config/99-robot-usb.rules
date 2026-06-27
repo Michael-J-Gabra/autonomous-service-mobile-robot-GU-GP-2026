@@ -1,0 +1,10 @@
+# /etc/udev/rules.d/99-robot-usb.rules
+# Stable symlinks so ttyUSB numbers shuffling on replug/reboot don't break
+# the launch configs. Adjust the serial/idVendor values to match your devices
+# (find them with: udevadm info -a -n /dev/ttyUSB0 | grep -E 'serial|idVendor').
+
+# RPLIDAR A1M8 - Silicon Labs CP210x bridge
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="rplidar"
+
+# Hoverboard USB-TTL - FTDI FT232
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", SYMLINK+="hoverboard"
